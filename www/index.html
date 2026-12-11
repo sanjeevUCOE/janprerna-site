@@ -2788,7 +2788,7 @@ $("volForm").addEventListener("submit",e=>{e.preventDefault();const n=$("vName")
 const tabs=[...document.querySelectorAll(".tabs a")];
 const io=new IntersectionObserver(es=>{for(const en of es)if(en.isIntersecting){const id=en.target.id;tabs.forEach(t=>t.classList.toggle("on",t.getAttribute("href")==="#"+id))}},{rootMargin:"-45% 0px -50% 0px"});
 ["home","programs","videos","donate","contact"].forEach(i=>io.observe($(i)));
-$("pvBtn").onclick=()=>{const f=document.createElement("iframe");f.title="Phone preview";f.srcdoc="<!DOCTYPE html>"+pristine.replace('<html lang="en"','<html lang="en" data-start="'+lang+'"');$("app").replaceChildren(f);document.body.classList.add("phone")};
+$("pvBtn").onclick=()=>{const f=document.createElement("iframe");f.title="Phone preview";f.srcdoc="<!DOCTYPE html>"+pristine.replace('<html translate="no" lang="en"','<html translate="no" lang="en" data-start="'+lang+'"');$("app").replaceChildren(f);document.body.classList.add("phone")};
 $("pvBack").onclick=()=>{document.body.classList.remove("phone");$("app").replaceChildren()};
 /* Video uploads by the foundation team, stored in Supabase (free plan: files up to 50 MB).
    Create a project at supabase.com, run supabase-setup.sql, then paste the project URL and anon key here. */
