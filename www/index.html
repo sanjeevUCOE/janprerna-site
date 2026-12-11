@@ -275,6 +275,7 @@ body{background:#fffaf2}
 .card svg{filter:none}
 #founder{background:linear-gradient(135deg,#fff3dc,#fde3b4 60%,#f9d398)}
 #founder .fdr blockquote{background:#fffaf0cc}
+#pvBtn{display:none}
 </style>
 </head>
 <body>
@@ -2853,6 +2854,7 @@ $("volForm").addEventListener("submit",e=>{e.preventDefault();const n=$("vName")
  const area=$("vArea").value;o.classList.remove("err");o.classList.add("on");
  sendWA(`Namaste, I would like to volunteer with Janprerna Foundation.\nName: ${n}\nContact: ${m}\nI'd like to help with: ${area}`,VOL_WA);
  o.textContent=L(`Thanks, ${n.split(" ")[0]}. WhatsApp is opening with your details. Please press Send there and we will contact you soon.`,`धन्यवाद, ${n.split(" ")[0]}। आपकी जानकारी के साथ WhatsApp खुल रहा है। कृपया वहाँ Send दबाएँ, हम जल्द संपर्क करेंगे।`);$("volForm").reset()});
+document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute("href").slice(1);const t=id?document.getElementById(id):null;if(!t)return;e.preventDefault();t.scrollIntoView({behavior:window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches?"auto":"smooth"});try{history.replaceState(null,"","#"+id)}catch(_){}});
 const tabs=[...document.querySelectorAll(".tabs a")];
 const io=new IntersectionObserver(es=>{for(const en of es)if(en.isIntersecting){const id=en.target.id;tabs.forEach(t=>t.classList.toggle("on",t.getAttribute("href")==="#"+id))}},{rootMargin:"-45% 0px -50% 0px"});
 ["home","programs","videos","donate","contact"].forEach(i=>io.observe($(i)));
