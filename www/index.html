@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="google" content="notranslate">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#fde3b4">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com https://commons.wikimedia.org https://upload.wikimedia.org; media-src 'self' blob: https://*.supabase.co; frame-src https://www.youtube-nocookie.com https://www.youtube.com; connect-src 'self' https://www.googleapis.com https://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -26,8 +28,8 @@
    COLOUR white ground with soft sage sections from the logo's tree; was, sky blue #1466b8, clay #d9693a, marigold #ffc83d; night #0c1824
    TYPE Young Serif for titles, Figtree for text
    LAYOUT few full-width bands; phone stacks with an app tab bar */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121815);--ink:light-dark(#2b2a25,#e9ede6);--soft:light-dark(#66675e,#a9b2a6);--blue:light-dark(#3f7044,#9cc493);--clay:light-dark(#a8682a,#d9a066);--sun:#d9a441;--card:light-dark(#eef3ec,#1b231e);--line:light-dark(#dde6da,#2c3830);--onAcc:light-dark(#ffffff,#121815)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:only light;--bg:light-dark(#ffffff,#121815);--ink:light-dark(#2b2a25,#e9ede6);--soft:light-dark(#66675e,#a9b2a6);--blue:light-dark(#3f7044,#9cc493);--clay:light-dark(#a8682a,#d9a066);--sun:#d9a441;--card:light-dark(#eef3ec,#1b231e);--line:light-dark(#dde6da,#2c3830);--onAcc:light-dark(#ffffff,#121815)}
+:root,:root[data-theme]{color-scheme:only light}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
@@ -257,6 +259,7 @@ footer .tag{color:light-dark(#8a3a17,#f2b47a)}
 footer a,footer .linkbtn{color:light-dark(#2c3a1e,#fbe7c4)}
 footer .soc a{border-color:light-dark(#2c3a1e55,#fbe7c455);color:light-dark(#2c3a1e,#fbe7c4)}
 footer .soc a:hover{background:light-dark(#fff6,#fff2)}
+html,body{background:#ffffff;color:#2b2a25}
 </style>
 </head>
 <body>
