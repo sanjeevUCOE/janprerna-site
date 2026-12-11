@@ -316,7 +316,7 @@ footer .soc a:hover{background:light-dark(#fff6,#fff2)}
   <h3>Make a donation</h3>
   <div class="seg" role="group" aria-label="Frequency"><button type="button" id="fMon" aria-pressed="true">Monthly</button><button type="button" id="fOne" aria-pressed="false">One time</button></div>
   <div class="amts" id="amts"></div>
-  <label class="cust">Or enter your own amount (₹)<input id="custAmt" type="number" inputmode="numeric" min="10" step="1" placeholder="e.g. 1500"></label>
+  <label class="cust">Or enter your own amount (₹)<input id="custAmt" type="number" inputmode="numeric" min="1" max="1000000" step="1" placeholder="e.g. 1500"></label>
   <div class="buys"><b id="buyAmt"></b><span id="buyTxt"></span></div>
   <button class="btn pri" type="button" id="giveBtn">Donate now</button>
   <div class="ok" id="giveOk" role="status"></div>
@@ -2784,8 +2784,10 @@ const inr=n=>"₹"+n.toLocaleString("en-IN");
 const draw=()=>{$("amts").innerHTML=presets.map(p=>`<button type="button" aria-pressed="${p===amt}" data-a="${p}">${inr(p)}</button>`).join("");
  $("buyAmt").textContent=inr(amt)+(monthly?L(" a month"," प्रति माह"):L(" once"," एक बार"));$("buyTxt").textContent=(monthly?L("Each month this ","हर महीने यह राशि "):L("This ","यह राशि "))+buys(amt)+L(".","।");
  $("fMon").setAttribute("aria-pressed",monthly);$("fOne").setAttribute("aria-pressed",!monthly);$("giveOk").classList.remove("on")};
-$("amts").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;amt=+b.dataset.a;$("custAmt").value="";draw()});
-$("custAmt").addEventListener("input",e=>{const v=Math.floor(+e.target.value);if(v>=10&&v<=1000000){amt=v;draw()}});
+$("amts").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;amt=lastPreset=+b.dataset.a;$("custAmt").value="";draw()});
+let lastPreset=amt;
+const readCust=()=>{const raw=$("custAmt").value.trim();if(!raw)return null;const v=Math.floor(Number(raw));return v>=1&&v<=1000000?v:NaN};
+$("custAmt").addEventListener("input",()=>{const v=readCust();if(v===null)amt=lastPreset;else if(!isNaN(v))amt=v;draw()});
 $("fMon").onclick=()=>{monthly=true;draw()};$("fOne").onclick=()=>{monthly=false;draw()};
 /* UPI payments: put the foundation's UPI ID here (a merchant ID from PhonePe Business or the bank works best) */
 const UPI_ID="8789136304@axl";
@@ -2795,7 +2797,7 @@ const upiQuery=()=>`pa=${vpa}&pn=${encodeURIComponent(UPI_NAME)}&am=${amt}.00&cu
 const appUrl={phonepe:q=>"phonepe://pay?"+q,gpay:q=>(/iPhone|iPad/.test(navigator.userAgent)?"gpay://upi/pay?":"tez://upi/pay?")+q,paytm:q=>"paytmmp://pay?"+q,upi:q=>"upi://pay?"+q};
 const drawQr=()=>{try{qrcode.stringToBytes=qrcode.stringToBytesFuncs["UTF-8"];const g=qrcode(0,"M");g.addData("upi://pay?"+upiQuery());g.make();$("payQr").innerHTML=g.createSvgTag({cellSize:4,margin:0,scalable:true})}catch(e){$("payQr").textContent=""}};
 const payMsg=(t,err)=>{const o=$("payMsg");o.textContent=t;o.classList.toggle("err",!!err);o.classList.add("on")};
-$("giveBtn").onclick=()=>{const q=upiQuery();$("payAmt").textContent=inr(amt);$("payVpa").textContent=vpa;$("payPayee").textContent=L("UPI account: Ajay Kumar Singh","UPI खाता: अजय कुमार सिंह");
+$("giveBtn").onclick=()=>{const cv=readCust();if(cv!==null){if(isNaN(cv)){$("custAmt").focus();return}amt=cv;draw()}const q=upiQuery();$("payAmt").textContent=inr(amt);$("payVpa").textContent=vpa;$("payPayee").textContent=L("UPI account: Ajay Kumar Singh","UPI खाता: अजय कुमार सिंह");
  document.querySelectorAll("#payApps a").forEach(a=>{a.href=UPI_ID?appUrl[a.dataset.app](q):"#";a.setAttribute("aria-disabled",String(!UPI_ID))});
  $("payApps").hidden=!matchMedia("(pointer:coarse)").matches;$("payOnce").hidden=!monthly;$("payDemo").hidden=!!UPI_ID;$("payQr").classList.toggle("sample",!UPI_ID);
  $("payMsg").classList.remove("on");drawQr();$("payModal").classList.add("on");tr($("payModal"));$("payClose").focus()};
