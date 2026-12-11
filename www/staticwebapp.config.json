@@ -1,0 +1,12 @@
+{
+  "globalHeaders": {
+    "X-Content-Type-Options": "nosniff",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "Permissions-Policy": "camera=(), microphone=(), geolocation=()"
+  },
+  "routes": [
+    { "route": "/logo.jpg", "headers": { "Cache-Control": "public, max-age=604800" } },
+    { "route": "/vendor/*", "headers": { "Cache-Control": "public, max-age=2592000" } }
+  ],
+  "responseOverrides": { "404": { "rewrite": "/index.html" } }
+}

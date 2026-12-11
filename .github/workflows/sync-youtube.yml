@@ -1,0 +1,29 @@
+name: Sync YouTube videos
+on:
+  schedule:
+    - cron: "17 * * * *"   # every hour
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet yt-dlp
+      - run: python scripts/sync_youtube.py
+      - name: Commit if videos changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add www/index.html www/videos.json
+          if git diff --cached --quiet; then echo "No new videos"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Sync YouTube videos"
+          git push
+          gh workflow run pages.yml --ref "${GITHUB_REF_NAME}"

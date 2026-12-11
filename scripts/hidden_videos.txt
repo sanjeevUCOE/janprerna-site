@@ -1,0 +1,6 @@
+# YouTube video ids to keep off the website, one per line (the part after watch?v= or shorts/).
+# Lines starting with # are ignored.
+V5Y5j118uVs
+OrJKo-i1REs
+1_dsDDExRVM
+U2vXUpBQOg0
