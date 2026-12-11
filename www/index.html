@@ -2686,7 +2686,7 @@ const art={
 const col={kids:"#d9693a",school:"#1466b8",clean:"#2c9a62",animals:"#7a4fb5"};
 // Program card photos: a picture file in www/ (like "img/meals.jpg") or a frame from one of our YouTube videos.
 const yt=id=>`https://i.ytimg.com/vi/${id}/mqdefault.jpg`;
-const PHOTOS={kids:yt("PCh3sWw_Pgw"),school:yt("z7LQFZNqSUU"),clean:yt("Vwn6i-Z2sPQ"),animals:yt("SHK1gz3MnYc")};
+const PHOTOS={kids:yt("PCh3sWw_Pgw"),school:yt("z7LQFZNqSUU")};
 const progs=[
  ["kids","Homeless children","Hot weekend meals, blankets and warm clothes in winter, and books, fees and tutoring for school.","Feed a child"],
  ["school","Government schools","Teachers, books, science kits and clean toilets for local schools.","Adopt a school"],
@@ -2779,11 +2779,12 @@ $("rcptForm").addEventListener("submit",async e=>{e.preventDefault();const n=$("
  catch(err){console.warn(err);payMsg(L("Could not send. Please email us your details.","नहीं भेज पाए। कृपया अपनी जानकारी हमें ईमेल करें।"),1)}});
 draw();
 const WA_NUMBER="917292918444";
-const sendWA=t=>{const u="https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(t);const w=window.open(u,"_blank","noopener");if(!w)location.href=u};
+const VOL_WA="918789136304";
+const sendWA=(t,num=WA_NUMBER)=>{const u="https://wa.me/"+num+"?text="+encodeURIComponent(t);const w=window.open(u,"_blank","noopener");if(!w)location.href=u};
 $("volForm").addEventListener("submit",e=>{e.preventDefault();const n=$("vName").value.trim(),m=$("vEmail").value.trim(),o=$("volOk");
  if(!n||m.length<6){o.classList.add("err","on");o.textContent=L("Please add your name and an email or phone number.","कृपया अपना नाम और ईमेल या फ़ोन नंबर लिखें।");return}
  const area=$("vArea").value;o.classList.remove("err");o.classList.add("on");
- sendWA(`Namaste, I would like to volunteer with Janprerna Foundation.\nName: ${n}\nContact: ${m}\nI'd like to help with: ${area}`);
+ sendWA(`Namaste, I would like to volunteer with Janprerna Foundation.\nName: ${n}\nContact: ${m}\nI'd like to help with: ${area}`,VOL_WA);
  o.textContent=L(`Thanks, ${n.split(" ")[0]}. WhatsApp is opening with your details. Please press Send there and we will contact you soon.`,`धन्यवाद, ${n.split(" ")[0]}। आपकी जानकारी के साथ WhatsApp खुल रहा है। कृपया वहाँ Send दबाएँ, हम जल्द संपर्क करेंगे।`);$("volForm").reset()});
 const tabs=[...document.querySelectorAll(".tabs a")];
 const io=new IntersectionObserver(es=>{for(const en of es)if(en.isIntersecting){const id=en.target.id;tabs.forEach(t=>t.classList.toggle("on",t.getAttribute("href")==="#"+id))}},{rootMargin:"-45% 0px -50% 0px"});
