@@ -1,0 +1,17 @@
+name: Website safety check
+# Fails (and GitHub emails the owner) if payment or contact details change,
+# or if the page starts loading scripts from anywhere else.
+on:
+  push:
+  schedule:
+    - cron: "30 1 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check payment, contact details and scripts
+        run: python3 scripts/safety_check.py
