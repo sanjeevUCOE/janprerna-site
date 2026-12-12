@@ -1,3 +1,3 @@
-# Janprerna Foundation website
+# Retired
 
-The public website, published to GitHub Pages from the `www` folder. YouTube videos sync every hour. To hide a video, add its id to `scripts/hidden_videos.txt`.
+The Janprerna Foundation website now lives on Azure, built from the janprerna-foundation repository. This copy is no longer published.
